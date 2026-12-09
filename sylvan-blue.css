@@ -25,7 +25,7 @@
   /* 代码与引用 */
   --code-bg: #F4F5F7;
   --code-border: #DADDE3;
-  --inline-code-bg: #EAF2FF;
+  --inline-code-bg: #F1F3F6;
   --blockquote-bg: var(--code-bg);
   --blockquote-border: var(--accent-color);
   --code-lang-color: #595E67;
@@ -36,11 +36,12 @@
   --syntax-number: #8B422B;
 
   /* 表格与滚动条 */
-  --table-header-bg: #EEF0F3;
-  --table-row-alt: #F4F5F5;
-  --table-grid: #D4D8DE;
-  --table-outline: #B7C0CB;
-  --table-header-line: #ADB8C6;
+  --table-header-bg: #F3F5F7;
+  --table-row-alt: #FAFBFC;
+  --table-grid: #E2E6EB;
+  --table-outline: #D2D9E1;
+  --table-header-line: #C6CFDA;
+  --table-code-color: #3A4B62;
   --scrollbar-thumb: #AEB5C1;
   --scrollbar-thumb-hover: #9099A7;
 
@@ -53,7 +54,7 @@
   /* 正文排版 */
   --font-size-base: 16px;
   --line-height-base: 1.75;
-  --content-width: 800px;
+  --content-width: 840px;
   --p-spacing: 14px;
   --radius-sm: 3px;
   --radius-md: 5px;
@@ -78,7 +79,7 @@
 
     --code-bg: #2A2D32;
     --code-border: #474D57;
-    --inline-code-bg: #2B3C52;
+    --inline-code-bg: #30353C;
     --code-lang-color: #B0B9C7;
     --syntax-keyword: #9AC8FF;
     --syntax-string: #D4BA78;
@@ -86,11 +87,12 @@
     --syntax-comment: #B0B9C7;
     --syntax-number: #E6AF97;
 
-    --table-header-bg: #30353C;
-    --table-row-alt: #282B2F;
-    --table-grid: #414952;
-    --table-outline: #586371;
-    --table-header-line: #697788;
+    --table-header-bg: #2B3036;
+    --table-row-alt: #25282C;
+    --table-grid: #3D444D;
+    --table-outline: #48525E;
+    --table-header-line: #535F6D;
+    --table-code-color: #B8C7DA;
     --scrollbar-thumb: #596373;
     --scrollbar-thumb-hover: #707C8E;
   }
@@ -110,7 +112,7 @@
 
     --code-bg: #2A2D32;
     --code-border: #474D57;
-    --inline-code-bg: #2B3C52;
+    --inline-code-bg: #30353C;
     --code-lang-color: #B0B9C7;
     --syntax-keyword: #9AC8FF;
     --syntax-string: #D4BA78;
@@ -118,11 +120,12 @@
     --syntax-comment: #B0B9C7;
     --syntax-number: #E6AF97;
 
-    --table-header-bg: #30353C;
-    --table-row-alt: #282B2F;
-    --table-grid: #414952;
-    --table-outline: #586371;
-    --table-header-line: #697788;
+    --table-header-bg: #2B3036;
+    --table-row-alt: #25282C;
+    --table-grid: #3D444D;
+    --table-outline: #48525E;
+    --table-header-line: #535F6D;
+    --table-code-color: #B8C7DA;
     --scrollbar-thumb: #596373;
     --scrollbar-thumb-hover: #707C8E;
   }
@@ -172,7 +175,7 @@ body {
 #write {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 40px 24px 96px;
+  padding: 32px 24px 96px;
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: var(--line-height-base);
@@ -211,43 +214,29 @@ mark {
 }
 
 /* ==========================================================================
-   4. 标题 —— H1 短强调线 / H2 细分隔线 / H3–H6 纯排版
+   4. 标题 —— 用字号、字重和间距区分层级
    ========================================================================== */
 
 #write h1, #write h2, #write h3,
 #write h4, #write h5, #write h6 {
   color: var(--text-color);
   font-weight: 600;
-  line-height: 1.4;
-  margin: 24px 0 10px;
+  line-height: 1.35;
+  margin: 22px 0 8px;
 }
 
 #write h1 {
-  font-size: 1.875rem;      /* 30px */
-  font-weight: 700;
-  margin: 32px 0 16px;
-}
-
-/* H1 下方：短强调线，约 40–56px 宽、3px 厚、圆角端点 */
-#write h1::after {
-  content: '';
-  display: block;
-  width: 48px;
-  height: 3px;
-  margin-top: 10px;
-  background: var(--accent-color);
-  border-radius: 999px;
+  font-size: 1.6875rem;
+  margin: 16px 0 18px;
 }
 
 #write h2 {
-  font-size: 1.5rem;        /* 24px */
-  margin-top: 32px;         /* 主要章节分界留白 */
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border-color); /* 浅灰细分隔线 */
+  font-size: 1.25rem;
+  margin-top: 26px;
 }
 
-#write h3 { font-size: 1.25rem; }   /* 20px */
-#write h4 { font-size: 1.125rem; }  /* 18px */
+#write h3 { font-size: 1.125rem; }  /* 18px */
+#write h4 { font-size: 1.0625rem; } /* 17px */
 #write h5 { font-size: 1rem; }      /* 16px */
 #write h6 {
   font-size: 0.9375rem;     /* 15px */
@@ -587,7 +576,7 @@ a:hover {
 .cm-s-inner .cm-number { color: var(--syntax-number); }
 
 /* ==========================================================================
-   10. 表格 —— 有边框的网格、加粗表头与隔行底色
+   10. 表格 —— 突出表头与行分隔，弱化格线
    ========================================================================== */
 
 #write table {
@@ -597,31 +586,30 @@ a:hover {
   overflow-x: auto;
   margin: var(--p-spacing) 0;
   font-size: 0.9375rem;
+  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 
 #write table th,
 #write table td {
-  padding: 8px 12px;
-  border: 1px solid var(--table-grid);
+  padding: 7px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--table-grid);
   vertical-align: top;
   color: var(--text-color);
   background: var(--bg-color);
+  overflow-wrap: anywhere;
 }
 
 #write table thead th {
   background: var(--table-header-bg);
   font-weight: 600;
-  border-top-color: var(--table-outline);
+  border-top: 1px solid var(--table-outline);
   border-bottom: 1px solid var(--table-header-line);
 }
 
-#write table tr > :first-child {
-  border-left-color: var(--table-outline);
-}
-
-#write table tr > :last-child {
-  border-right-color: var(--table-outline);
+#write table thead th + th {
+  border-left: 1px solid var(--table-grid);
 }
 
 #write table tbody:last-child tr:last-child > td {
@@ -630,6 +618,18 @@ a:hover {
 
 #write table tbody tr:nth-child(even) > td {
   background: var(--table-row-alt);
+}
+
+#write table :is(th, td) p {
+  line-height: inherit;
+}
+
+#write table :not(pre) > code {
+  padding: 0;
+  background: transparent;
+  color: var(--table-code-color);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -717,6 +717,7 @@ a:hover {
     --table-grid: #9C9C9C;
     --table-outline: #777777;
     --table-header-line: #777777;
+    --table-code-color: var(--text-color);
   }
 
   html, body, #write {
@@ -754,7 +755,16 @@ a:hover {
   #write table th,
   #write table td {
     padding: 6px 9px;
-    overflow-wrap: anywhere;
+    border-left: 1px solid var(--table-grid);
+    border-right: 1px solid var(--table-grid);
+  }
+
+  #write table tr > :first-child {
+    border-left-color: var(--table-outline);
+  }
+
+  #write table tr > :last-child {
+    border-right-color: var(--table-outline);
   }
 
   #write table tr {
